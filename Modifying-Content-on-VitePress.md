@@ -1,6 +1,6 @@
 # VitePress
 
-**See the [official documentation](https://vitepress.dev/reference/site-config)
+**See the [official documentation](https://vitepress.dev/reference/site-config)**
 
 **Pull Requests:** Before opening a pull request, please check if the project builds successfully with `npm run docs:build`. Some issues will not be caught by the development server, but this command will catch them.
 
