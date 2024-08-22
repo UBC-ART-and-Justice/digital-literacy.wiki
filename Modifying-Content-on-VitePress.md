@@ -47,7 +47,7 @@ Customization:
 
 ### Medium Zoom
 
-We are using Medium Zoom to allow for zooming in on images. You can see it in action on the [Places to Visit](../campus/ubc-sights.md) page and the [Study Spots](../campus/study.md) page.
+We are using Medium Zoom to allow for zooming in on images. You can see it in action in the 'warning messages' section on [this page](https://ubc-art-and-justice.github.io/digital-literacy/4-staying-safe/4.4-viruses).
 
 To use it, you need to add the `data-zoomable` attribute to the image you want to zoom in on. For example:
 
@@ -57,9 +57,7 @@ To use it, you need to add the `data-zoomable` attribute to the image you want t
 
 ## Using our Custom Components
 
-### Text + Image Section
-
-You can see this in action on the [Study Spots](../campus/study.md) page.
+### ImageText.vue (Section with images & text)
 
 To use it, you can copy the following code:
 
@@ -85,9 +83,9 @@ To use it, you can copy the following code:
 
 
 
-### Cards
+### Card.vue & CardContainer.vue (cards with banner images)
 
-These cards should be used listing resources from other websites. You can see the cards in action in the [Registration Tools](../course-planning/registration#_1-pick-your-courses) section. 
+These cards should be used listing resources from other websites. It will likely NOT be used much on this project as we want to minimize external resources, if at all.
 
 To use them, you can copy the following code:
 
@@ -122,9 +120,9 @@ To use them, you can copy the following code:
 
 
 
-### Vitepress Style Cards
+### VitepressCard.vue & VitepressCardContainer.vue
 
-These cards should be used when displaying a list of links to pages on this site. You can see the cards on the [About](./index.md) page.
+These cards should be used when displaying a list of links to pages on this site. You can see the cards on the homepage.
 
 To use them, you can copy the following code:
 
