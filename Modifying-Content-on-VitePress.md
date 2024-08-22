@@ -1,5 +1,7 @@
 # VitePress
 
+**See the [official documentation](https://vitepress.dev/reference/site-config)
+
 **Pull Requests:** Before opening a pull request, please check if the project builds successfully with `npm run docs:build`. Some issues will not be caught by the development server, but this command will catch them.
 
 ## Using the installed plugins
@@ -51,4 +53,124 @@ To use it, you need to add the `data-zoomable` attribute to the image you want t
 
 ```markdown
 ![image](/img/campus/ubc-sights/blossoms.jpg){ data-zoomable }
+```
+
+## Using our Custom Components
+
+### Text + Image Section
+
+You can see this in action on the [Study Spots](../campus/study.md) page.
+
+To use it, you can copy the following code:
+
+```markdown
+<ImageText
+  image-link="/img/campus/ubc-sights/blossoms.jpg"
+  zoomable
+  input="This can be a long paragraph of text."
+></ImageText>
+```
+
+> [!TIP]
+> **More Information**
+> 
+> - `image-link` - Path to the image you want to display. You should place your image in the `docs/src/public/img` directory corresponding to the section you are working on.
+> - `zoomable` (**optional**) - Allows the image to be zoomed in on.
+> - `input` - The text that will be displayed on the right side of the image.
+> - `image-size` (**optional**) - Set the width of the image in `px`. The default is 200px.
+> - `placement` (**optional**) - Determines the placement of the image and text. The default is `left` (image on the left, text on the right).
+> - `margin` (**optional**) - Determines the margin in `px` between the image and text. The default is `20px`.
+
+
+
+
+
+### Cards
+
+These cards should be used listing resources from other websites. You can see the cards in action in the [Registration Tools](../course-planning/registration#_1-pick-your-courses) section. 
+
+To use them, you can copy the following code:
+
+```markdown
+<CardContainer>
+    <Card 
+        title="Example Card"
+        image="/img/card-tools.jpg"
+        description="This is a description of the card. Try to keep it within 2 lines."
+        link="https://example.com"
+        :tags="['Course Difficulty', 'GPA']"
+    />
+    <!-- copy this card as many times as you need -->
+</CardContainer>
+```
+
+> [!TIP]
+> **More Information**
+> 
+> You can use the other sections of the site as a reference for how to use these cards.
+> 
+> Card:
+> 
+> - `image` - Path to the image you want to display on the card. You should place your image in the `docs/src/public/img` directory corresponding to the section you are working on.
+> - `link` - URL that the card will take the user to when clicked
+> - `tags` - An array of strings that will be displayed on the card as pill shaped tags
+> - `disabled` (**optional**) - Causes the card to be greyed and unclickable.
+> 
+> CardContainer:
+> 
+> - `:cols` (**optional**) - Sets the number of columns in the card container: `<CardContainer :cols="2">`.
+
+
+
+### Vitepress Style Cards
+
+These cards should be used when displaying a list of links to pages on this site. You can see the cards on the [About](./index.md) page.
+
+To use them, you can copy the following code:
+
+```markdown
+<VitepressCardContainer :cols="2">
+  <VitepressCard
+    icon="material-symbols:image-outline"
+    iconColor="#123456"
+    title="Example Card"
+    body="This is a description of the card. Try to keep it within 2 lines."
+    link="./page"
+    linkText="Jump to section"
+  />
+  <!-- copy this card as many times as you need -->
+</VitepressCardContainer>
+```
+
+> [!TIP]
+> **More Information**
+> 
+> You can use the other sections of the site as a reference for how to use these cards.
+> 
+> VitepressCard:
+> - `icon` (**optional**) - The icon that will be displayed on the card. You can icon codes from [here](https://icon-sets.iconify.design).
+> - `iconColor` (**optional**) - The colour of the icon, represented as a hex code.
+> - `link` (**optional**) - The relative location of the page you are linking to.
+> - `linkText` (**optional**) - The text that will be displayed on the link
+> 
+> VitepressCardContainer:
+> - `:cols` (**optional**) - Sets the number of columns in the card container: `<CardContainer :cols="2">`.
+
+## Creating Components
+
+You can see our components in the `docs/.vitepress/theme/components` directory. These components can be reused across the site.
+
+1. Create a new `.vue` file in the `docs/.vitepress/theme/components` directory. See the [Official Vue.js documentation](https://v3.vuejs.org/guide/introduction.html) for more information on how to create components.
+2. Update `docs/.vitepress/theme/index.ts` to include the new component. For example:
+
+```ts
+import MyNewComponent from './components/MyNewComponent.vue'; // [!code ++]
+// ...
+export default {
+  // ...
+  enhanceApp({ app, router, siteData }) {
+    app.component('MyNewComponent', MyNewComponent); // [!code ++]
+  },
+  // ...
+} satisfies Theme
 ```
